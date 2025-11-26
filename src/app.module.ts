@@ -1,0 +1,11 @@
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { authMiddleware } from './middleware/auth.middleware';
+
+@Module({
+  imports: [],
+})
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+      consumer.apply(authMiddleware).forRoutes('*')
+  }
+}
